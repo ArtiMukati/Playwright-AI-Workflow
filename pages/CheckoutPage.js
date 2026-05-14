@@ -1,9 +1,10 @@
-import { Page, Locator, expect } from '@playwright/test';
+const { expect } = require('@playwright/test');
+const BasePage = require('./BasePage');
 
 // Checkout Page Object Model
-class CheckoutPage {
+class CheckoutPage extends BasePage {
     constructor(page) {
-        this.page = page;
+        super(page);
         this.checkoutMessage = page.locator('h2:has-text("Address Details")');
         this.commentTextarea = page.locator('.form-control');
         this.placeOrderButton = page.locator('.btn.btn-default.check_out');
@@ -17,18 +18,31 @@ class CheckoutPage {
         this.continueButton = page.locator('[data-qa="continue-button"]');
     }
 
+    /**
+     * Verify checkout page is loaded with address details section
+     */
     async verifyCheckoutPage() {
-        await expect(this.checkoutMessage).toBeVisible();
+        await this.assertVisible(this.checkoutMessage, 'Checkout address details');
     }
 
+    /**
+     * Add delivery comment
+     */
     async enterComment(comment) {
         await this.commentTextarea.fill(comment);
     }
 
+    /**
+     * Click place order to proceed to payment
+     */
     async placeOrder() {
-        await this.placeOrderButton.click();
+        await this.clickAndWait(this.placeOrderButton);
+        await this.waitForLoadState('networkidle');
     }
 
+    /**
+     * Enter payment card details
+     */
     async enterPaymentDetails(name, number, cvc, month, year) {
         await this.nameOnCard.fill(name);
         await this.cardNumber.fill(number);
@@ -37,16 +51,26 @@ class CheckoutPage {
         await this.expiryYear.fill(year);
     }
 
+    /**
+     * Confirm payment and place order
+     */
     async confirmPayment() {
-        await this.payButton.click();
+        await this.clickAndWait(this.payButton);
+        await this.waitForLoadState('networkidle');
     }
 
+    /**
+     * Verify order was successfully placed
+     */
     async verifyOrderPlaced() {
-        await expect(this.orderPlacedMessage).toHaveText('Order Placed!');
+        await this.assertHasText(this.orderPlacedMessage, 'Order Placed!', 'Order confirmation');
     }
 
+    /**
+     * Continue shopping after order
+     */
     async continueShopping() {
-        await this.continueButton.click();
+        await this.clickAndWait(this.continueButton);
     }
 }
 

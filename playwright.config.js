@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
+import { TIMEOUT } from 'node:dns';
 import { url } from 'node:inspector';
 
 /**
@@ -31,9 +32,12 @@ const config = {
     },
     browserName: 'chromium',
     timeout: 30000,
+    actiontimeout: 30000,
     headless: false,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    navigationTimeout: 30000,
+
   },
 };
 module.exports = config

@@ -1,2 +1,2 @@
-{ "name": "Test1", "email": "Test1Arti@gmail.com" }
-{ "name": "Test2", "email": "Test2Arti@gmail.com" }
+[{ "name": "Test1", "email": "Test1Arti@gmail.com" },
+{ "name": "Test2", "email": "Test2Arti@gmail.com" }]

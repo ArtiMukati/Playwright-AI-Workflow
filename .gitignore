@@ -6,3 +6,10 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Ignore the generated folder inside tests
+tests/generated/
+tests/PracticeFiles/
+
+# Ignore only root-level .md files
+/*.md

@@ -1,9 +1,10 @@
-import { Page, Locator, expect } from '@playwright/test';
+const { expect } = require('@playwright/test');
+const BasePage = require('./BasePage');
 
 // Order History Page Object Model
-class OrderHistoryPage {
+class OrderHistoryPage extends BasePage {
     constructor(page) {
-        this.page = page;
+        super(page);
         this.orderHistoryLink = page.locator('a:has-text("Order History")');
         this.orderRows = page.locator('tbody tr');
         this.orderIds = page.locator('tbody tr td:nth-child(1)');
@@ -11,16 +12,25 @@ class OrderHistoryPage {
         this.orderAmounts = page.locator('tbody tr td:nth-child(3)');
     }
 
+    /**
+     * Navigate to order history page
+     */
     async navigateToOrderHistory() {
-        await this.orderHistoryLink.click();
+        await this.clickAndWait(this.orderHistoryLink);
+        await this.waitForLoadState('networkidle');
     }
 
+    /**
+     * Verify order exists in history with matching ID and amount
+     */
     async verifyOrderInHistory(orderId, orderAmount) {
         const ids = await this.orderIds.allTextContents();
-        expect(ids.some(id => id === orderId)).toBeTruthy();
+        const foundId = ids.some(id => id === orderId);
+        expect(foundId).toBeTruthy();
 
         const amounts = await this.orderAmounts.allTextContents();
-        expect(amounts.some(amount => amount === orderAmount)).toBeTruthy();
+        const foundAmount = amounts.some(amount => amount === orderAmount);
+        expect(foundAmount).toBeTruthy();
     }
 }
 
